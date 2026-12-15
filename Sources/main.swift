@@ -2,7 +2,7 @@ import SwiftUI
 
 @MainActor final class Delegate: NSObject, NSApplicationDelegate {
   let model = Model()
-  let popover = NSPopover()
+  lazy var dropdown = Dropdown(model: model)
   var item: NSStatusItem!
   var signals = [DispatchSourceSignal]()
   func applicationDidFinishLaunching(_ notification: Notification) {
@@ -29,9 +29,6 @@ import SwiftUI
       button.action = #selector(click)
       button.sendAction(on: [.leftMouseUp, .rightMouseUp])
     }
-    popover.behavior = .transient
-    popover.appearance = NSAppearance(named: .darkAqua)
-    popover.contentViewController = NSHostingController(rootView: Dashboard(model: model))
     NotificationCenter.default.addObserver(
       self, selector: #selector(scan), name: NSApplication.didChangeScreenParametersNotification,
       object: nil)
@@ -54,8 +51,9 @@ import SwiftUI
       signals.append(source)
     }
   }
-  @objc func scan() { model.scan() }
+  @objc func scan() { dropdown.checkPlacement(); model.scan() }
   @objc func suspend() {
+    dropdown.dismiss()
     model.suspended = true
     model.restore()
   }
@@ -68,11 +66,10 @@ import SwiftUI
       || NSApp.currentEvent?.modifierFlags.contains(.option) == true
     {
       model.active = false
-    } else if popover.isShown {
-      popover.performClose(nil)
+    } else if dropdown.isVisible {
+      dropdown.dismiss()
     } else if let button = item.button {
-      popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-      popover.contentViewController?.view.window?.makeKey()
+      dropdown.present(at: button)
     }
   }
   func applicationWillTerminate(_ notification: Notification) { model.restore() }

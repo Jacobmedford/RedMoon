@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 var p = Profile(dim: 0, warmth: 0)
@@ -66,3 +67,15 @@ func testSession() {
   )
 }
 testSession()
+
+for area in [CGRect(x: 0, y: 51, width: 1728, height: 1033),
+             CGRect(x: 888, y: 1117, width: 1920, height: 1050),
+             CGRect(x: -800, y: -200, width: 800, height: 300)] {
+  for x in [area.minX, area.midX, area.maxX] {
+    let anchor = CGRect(x: x, y: area.maxY, width: 0, height: 24)
+    let panel = dropdownFrame(size: CGSize(width: 348, height: 389), anchor: anchor, visible: area)
+    precondition(area.insetBy(dx: 6, dy: 6).contains(panel))
+    precondition(panel.maxY == area.maxY - 6 && panel.height == min(389, area.height - 12))
+  }
+}
+print("Passed dropdown placement checks")

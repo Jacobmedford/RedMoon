@@ -6,7 +6,7 @@ work=$(mktemp -d "$PWD/.build/run.XXXXXXXX")
 stage="$work/volume"
 app="$stage/Redglass.app"
 mkdir -p "$app/Contents/"{MacOS,Resources} "$work/Redglass.iconset"
-swiftc Sources/Filter.swift Tests/main.swift -o "$work/tests"
+swiftc Sources/Placement.swift Sources/Filter.swift Tests/main.swift -o "$work/tests"
 "$work/tests"
 swift scripts/icon.swift "$work/Redglass.iconset"
 iconutil -c icns "$work/Redglass.iconset" -o "$app/Contents/Resources/Redglass.icns"

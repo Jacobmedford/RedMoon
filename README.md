@@ -2,7 +2,7 @@
 
 Dim your screens and shift them from warm amber to deep red from a single crescent in the Mac menu bar. Set each monitor independently. Right-click the crescent to get your original colors back.
 
-**[Download Redglass 1.0.0 for Apple silicon](https://github.com/Jacobmedford/Redglass/releases/download/v1.0.0/Redglass-1.0.0-arm64.dmg)** · [Release and checksum](https://github.com/Jacobmedford/Redglass/releases/tag/v1.0.0)
+**[Download Redglass 1.0.1 for Apple silicon](https://github.com/Jacobmedford/Redglass/releases/download/v1.0.1/Redglass-1.0.1-arm64.dmg)** · [Release and checksum](https://github.com/Jacobmedford/Redglass/releases/tag/v1.0.1)
 
 **Preview for macOS 13 or later.** This download is ad hoc signed and has no Apple notarization. Gatekeeper rejected it in our assessment. If macOS blocks it, [build from source](#build-and-test) with Xcode installed.
  No network service, screen recording or accessibility access is required.
