@@ -24,7 +24,7 @@ import SwiftUI
       }
       image.isTemplate = true
       button.image = image
-      button.toolTip = "Redglass • Right-click to restore"
+      button.toolTip = "RedMoon • Right-click to restore"
       button.target = self
       button.action = #selector(click)
       button.sendAction(on: [.leftMouseUp, .rightMouseUp])

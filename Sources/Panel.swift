@@ -55,7 +55,7 @@ struct Dashboard: View {
         }.frame(width: 36, height: 36).clipShape(Circle()).shadow(
           color: coral.opacity(model.active ? 0.8 : 0.16), radius: 12)
         VStack(alignment: .leading, spacing: 3) {
-          Text("Redglass").font(.system(size: 19, weight: .semibold, design: .rounded))
+          Text("RedMoon").font(.system(size: 19, weight: .semibold, design: .rounded))
           Text(model.active ? "Filter on" : "Filter off").font(.caption).foregroundStyle(.secondary)
         }
         Spacer()
@@ -124,7 +124,7 @@ struct Dashboard: View {
                 }
                 notice =
                   SMAppService.mainApp.status == .requiresApproval
-                  ? "Approve Redglass in System Settings > Login Items." : ""
+                  ? "Approve RedMoon in System Settings > Login Items." : ""
               } catch { notice = "Check Login Items in System Settings." }
               login = SMAppService.mainApp.status == .enabled
             })
@@ -139,7 +139,7 @@ struct Dashboard: View {
           NSApp.terminate(nil)
         } label: {
           Image(systemName: "power")
-        }.help("Quit Redglass").keyboardShortcut("q")
+        }.help("Quit RedMoon").keyboardShortcut("q")
       }.controlSize(.small)
       if !notice.isEmpty { Text(notice).font(.caption) }
     }.padding(20).frame(width: 348)

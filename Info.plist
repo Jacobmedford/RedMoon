@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>com.jacobmedford.Redglass</string>
-<key>CFBundleName</key><string>Redglass</string>
-<key>CFBundleExecutable</key><string>Redglass</string>
-<key>CFBundleIconFile</key><string>Redglass</string>
+<key>CFBundleIdentifier</key><string>com.jacobmedford.RedMoon</string>
+<key>CFBundleDisplayName</key><string>RedMoon</string>
+<key>CFBundleName</key><string>RedMoon</string>
+<key>CFBundleExecutable</key><string>RedMoon</string>
+<key>CFBundleIconFile</key><string>RedMoon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.0.1</string>
-<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>1.0.2</string>
+<key>CFBundleVersion</key><string>3</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>

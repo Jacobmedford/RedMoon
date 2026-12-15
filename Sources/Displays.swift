@@ -84,10 +84,20 @@ func writeRamp(_ id: UInt32, _ ramp: Ramp) -> Bool {
   @Published var selection = ""
   @Published var active = false { didSet { refresh() } }
   @Published var modes = [String: String]()
-  @Published var settings =
-    (UserDefaults.standard.data(forKey: "profiles").flatMap {
+  @Published var settings: [String: Profile] = {
+    let defaults = UserDefaults.standard
+    // Import only display profiles from the previous bundle, never the active filter state.
+    if defaults.object(forKey: "profiles") == nil && !defaults.bool(forKey: "checkedLegacyProfiles") {
+      if let data = defaults.persistentDomain(forName: "com.jacobmedford.Redglass")?["profiles"] as? Data,
+         (try? JSONDecoder().decode([String: Profile].self, from: data)) != nil {
+        defaults.set(data, forKey: "profiles")
+      }
+      defaults.set(true, forKey: "checkedLegacyProfiles")
+    }
+    return defaults.data(forKey: "profiles").flatMap {
       try? JSONDecoder().decode([String: Profile].self, from: $0)
-    }) ?? [:]
+    } ?? [:]
+  }()
   private var outputs = [String: Output]()
   var profile: Profile {
     get { settings[selection] ?? Profile() }

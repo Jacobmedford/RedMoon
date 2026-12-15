@@ -3,12 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export GH_HOST=github.com
-repo=Jacobmedford/Redglass
+repo=Jacobmedford/RedMoon
 [[ "$(gh api user --jq .login)" == Jacobmedford ]]
 [[ "$(git branch --show-current)" == main && -z "$(git status --porcelain)" ]]
 version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Info.plist)
 tag="v$version"
-file="Redglass-$version-$(uname -m).dmg"
+file="RedMoon-$version-$(uname -m).dmg"
 if [[ ! -f dist/$file ]]; then scripts/build.sh --dmg; fi
 (cd dist && shasum -a 256 -c "$file.sha256")
 public_repo() {
@@ -17,4 +17,4 @@ public_repo() {
 public_repo
 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push "https://github.com/$repo.git" HEAD:refs/heads/main
 public_repo
-gh release create "$tag" "dist/$file" "dist/$file.sha256" --repo "$repo" --target "$(git rev-parse HEAD)" --prerelease --title "Redglass $version" --notes "macOS 13+. Ad hoc signed, not notarized. Filters start off. Right-click the crescent to restore."
+gh release create "$tag" "dist/$file" "dist/$file.sha256" --repo "$repo" --target "$(git rev-parse HEAD)" --prerelease --title "RedMoon $version" --notes "macOS 13+. Ad hoc signed, not notarized. Filters start off. Right-click the crescent to restore."
